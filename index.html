@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Pogoda – Warsaw (OpenWeather)</h2>
+
+<pre id="wynik">Ładuję...</pre>
+
+<script>
+const url = "https://api.openweathermap.org/data/2.5/weather?q=Warsaw&appid=209f4164f6c2e09ee81d6c54724c0693&units=metric&lang=pl";
+
+fetch(url)
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById("wynik").innerText = JSON.stringify(data, null, 2);
+  })
+  .catch(err => {
+    document.getElementById("wynik").innerText = "Błąd: " + err;
+  });
+</script>
+
+</body>
+</html>
